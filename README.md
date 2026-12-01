@@ -52,3 +52,12 @@ Active development.
 ---
 
 **SIDEKICK — Your companion. Her own identity.**
+
+
+## New browser companion work (December 2026)
+
+- Added `safari-extension/` with a floating companion widget, explicit page-sharing action, popup, and icon source.
+- Added an optional WebLLM on-device inference path to the web companion. It attempts to load the small SmolLM2 360M model in browsers that support WebGPU; the first download is large and some iPhones may not have sufficient memory/GPU support. This is optional and does not require an API key.
+- Safari iPhone installation is not complete yet. Apple requires the WebExtension to be packaged inside an iOS app using Xcode and then installed/enabled by the user. See `safari-extension/README.md`.
+- The GitHub Pages workflow currently reports `startup_failure` before creating a job. Pages deployment is not yet verified as active; the repository owner must enable GitHub Pages with **Source: GitHub Actions** in repository settings.
+- No paid API, account, or secret has been added.
