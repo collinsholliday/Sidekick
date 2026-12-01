@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "SIDEKICK — Your Browser Companion",
+  "short_name": "SIDEKICK",
+  "version": "0.1.0",
+  "description": "An optional, permission-based AI companion that appears on webpages.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://collinsholliday.github.io/Sidekick/*"
+  ],
+  "action": {
+    "default_title": "Open SIDEKICK",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "48": "icons/sidekick.svg",
+    "96": "icons/sidekick.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
