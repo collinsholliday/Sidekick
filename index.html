@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SIDEKICK — A presence of her own</title><link rel="manifest" href="./manifest.json">
+<style>
+:root{color-scheme:dark;--bg:#101713;--panel:#19251e;--panel2:#202e25;--line:#33483a;--text:#f2ebdd;--muted:#a4b2a5;--green:#9bbd9d;--bright:#c7e2c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#1d3024 0,#101713 58%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100svh}
+.app{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 18px calc(18px + env(safe-area-inset-bottom));min-height:100svh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:19px 2px 12px}.brand{letter-spacing:.34em;font-size:20px;font-weight:300}.live{font-size:10px;letter-spacing:.15em;color:var(--green);border:1px solid var(--line);padding:8px 10px;border-radius:30px}
+.stage{position:relative;margin:10px auto 8px;width:min(100%,470px);height:340px;border:1px solid #314838;border-radius:28px;background:linear-gradient(160deg,#1e3025,#111a14 75%);overflow:hidden;display:grid;place-items:center;box-shadow:0 18px 55px #0005}
+.stage:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#517d5940;filter:blur(45px);top:26px}
+.avatar{width:260px;height:320px;position:relative;z-index:1;filter:drop-shadow(0 10px 22px #0007)}
+.avatar .breath{transform-origin:130px 280px;animation:breath 4s ease-in-out infinite}.avatar .blink{transform-origin:center;animation:blink 5.4s infinite}
+@keyframes breath{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+.stage.talking .mouth{animation:talk .22s infinite alternate}@keyframes talk{from{transform:scaleY(.5)}to{transform:scaleY(1.7)}}
+.stage.listening{border-color:#9bbd9d;box-shadow:0 0 0 3px #9bbd9d22,0 18px 55px #0005}
+.caption{text-align:center;color:var(--muted);font-size:12px;margin:6px 0 18px}.caption strong{color:var(--bright);font-weight:500}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 15px;border-radius:14px;font-size:13px}.btn.primary{background:#78977c;color:#101713;border-color:#78977c;font-weight:650}.btn:disabled{opacity:.45}
+.chat{flex:1;min-height:150px;max-height:34svh;overflow:auto;padding:4px 2px 12px}.bubble{max-width:88%;padding:13px 15px;border-radius:17px;margin:8px 0;line-height:1.5;white-space:pre-wrap}.bubble.side{background:#202d25;border:1px solid #2c4032}.bubble.you{background:#34533f;margin-left:auto}.who{font-size:9px;letter-spacing:.18em;color:#b2c7b4;margin-bottom:5px}
+.composer{display:flex;gap:9px;padding:10px 0}.composer input{min-width:0;flex:1;background:#202923;border:1px solid var(--line);border-radius:15px;padding:15px;color:var(--text);font-size:16px;outline:none}.composer input:focus{border-color:var(--green)}
+.small{color:#819183;font-size:10px;line-height:1.5;text-align:center;margin:4px 8px 10px}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;transform:scaleX(-1);display:none}.camera-on video{display:block}.camera-on .avatar{opacity:.22}
+.panel{display:none;background:#18241d;border:1px solid var(--line);border-radius:16px;padding:14px;margin:8px 0}.panel.show{display:block}.panel p{color:var(--muted);font-size:12px;line-height:1.5}.panel button{margin:4px}
+footer{color:#718174;text-align:center;font-size:9px;letter-spacing:.17em;padding:9px}
+@media(min-height:850px){.stage{height:390px}.chat{max-height:38svh}}
+</style></head>
+<body><main class="app">
+<header><div class="brand">SIDEKICK</div><div class="live" id="state">● OFFLINE MODE</div></header>
+<section class="stage" id="stage">
+<video id="camera" autoplay playsinline muted></video>
+<svg class="avatar" viewBox="0 0 260 330" role="img" aria-label="Animated illustrated companion avatar">
+<defs><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#dcae8d"/><stop offset="1" stop-color="#9f6e59"/></linearGradient><linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#78977c"/><stop offset="1" stop-color="#294b38"/></linearGradient><radialGradient id="hair"><stop stop-color="#5c4438"/><stop offset="1" stop-color="#241d1b"/></radialGradient></defs>
+<g class="breath">
+<path d="M34 330 Q42 255 88 240 L172 240 Q220 257 228 330Z" fill="url(#shirt)" stroke="#8eae91" stroke-opacity=".45"/>
+<path d="M91 238 Q130 262 169 238 L181 264 Q130 294 79 264Z" fill="#d9cbbb"/>
+<path d="M107 205 L153 205 L158 247 Q130 271 102 247Z" fill="url(#skin)"/>
+<path d="M62 116 Q61 31 130 27 Q203 29 199 125 L187 187 Q172 232 130 238 Q86 232 72 186Z" fill="url(#hair)"/>
+<path d="M76 112 Q79 53 130 48 Q184 48 187 111 L182 177 Q173 215 130 224 Q88 215 78 176Z" fill="url(#skin)"/>
+<path d="M69 122 Q55 55 104 26 Q160 -1 195 49 Q213 77 190 132 Q182 91 163 78 Q132 104 83 93Z" fill="url(#hair)"/>
+<path d="M73 94 Q61 153 79 183 Q54 157 58 111Z M187 91 Q206 145 182 185 Q201 127 187 91Z" fill="#302320"/>
+<g class="blink" fill="#34231f"><ellipse cx="105" cy="139" rx="6" ry="3.4"/><ellipse cx="155" cy="139" rx="6" ry="3.4"/></g>
+<path d="M91 128 Q105 121 117 128 M143 128 Q156 121 169 128" fill="none" stroke="#5a3930" stroke-width="3" stroke-linecap="round"/>
+<path d="M130 143 Q124 161 132 165" fill="none" stroke="#895e4d" stroke-width="2" stroke-linecap="round"/>
+<path d="M113 183 Q130 194 148 182" fill="none" stroke="#7e3e3b" stroke-width="3" stroke-linecap="round" class="mouth"/>
+<path d="M93 170 Q101 175 109 171 M151 171 Q159 175 167 170" fill="none" stroke="#c58b77" stroke-width="2" opacity=".5"/>
+<path d="M76 178 Q70 212 96 231 M184 178 Q190 212 164 231" fill="none" stroke="#8d5d4e" stroke-width="3"/>
+</g></svg></section>
+<div class="caption"><strong id="mood">Here with you.</strong> <span id="subcaption">A private, on-device prototype</span></div>
+<div class="actions"><button class="btn primary" id="voice">🎙 Talk</button><button class="btn" id="speak">🔊 Voice on</button><button class="btn" id="cameraBtn">◎ Camera off</button><button class="btn" id="settingsBtn">⚙ Settings</button></div>
+<div class="panel" id="settings"><strong>Your SIDEKICK</strong><p>This version runs without paid services. It does not send your camera or microphone anywhere. Camera preview is local only. Conversation replies are generated by a small built-in offline demo, not a connected AI model.</p><button class="btn" id="clear">Clear chat & memory</button><button class="btn" id="closeSettings">Close</button></div>
+<section class="chat" id="chat" aria-live="polite"></section>
+<form class="composer" id="form"><input id="entry" autocomplete="off" placeholder="Say what's on your mind…" aria-label="Message SIDEKICK"><button class="btn primary" type="submit">Send ↑</button></form>
+<p class="small">Free offline mode · Camera is optional · Your chat stays in this browser on this device. No real AI connection is active.</p>
+<footer>YOUR SPACE · YOUR COMPANION · YOUR CHOICE</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), chat=$("chat"), stage=$("stage");
+let history=JSON.parse(localStorage.getItem("sidekick-chat")||"[]"), voiceOn=true, stream=null;
+function render(){chat.innerHTML="";if(!history.length)history=[{role:"side",text:"Hey. I'm here. This free version can listen where your browser supports it, speak replies, and keep this conversation on your device. What would you like to talk about?"}];history.forEach(m=>{const b=document.createElement("div");b.className="bubble "+(m.role==="you"?"you":"side");const w=document.createElement("div");w.className="who";w.textContent=m.role==="you"?"YOU":"SIDEKICK · OFFLINE";const t=document.createElement("div");t.textContent=m.text;b.append(w,t);chat.append(b)});chat.scrollTop=chat.scrollHeight;localStorage.setItem("sidekick-chat",JSON.stringify(history))}
+function reply(s){const q=s.toLowerCase();if(/^(hi|hey|hello|yo)\b/.test(q))return "Hey. Good to hear from you. What's happening today?";if(/sad|stress|overwhelm|angry|upset|tired/.test(q))return "That sounds like a lot to carry. Want to slow it down and tell me what happened? We can take it one piece at a time.";if(/plan|organize|schedule|goal/.test(q))return "Let's make it manageable. What's the one result you want first? I'll help you break it into a next step.";if(/idea|build|create|project/.test(q))return "I'm listening. Tell me the idea in your own words. We can shape it into something practical, one step at a time.";if(/remember|memory/.test(q))return "This prototype saves this chat in this browser on this device. It doesn't have a connected long-term AI memory yet. You can clear it in Settings.";if(/who are you|your name|identity/.test(q))return "I'm SIDEKICK — still finding my voice and identity. This is an early offline version, so I won't pretend to be a fully independent AI.";if(/camera|see me|look at me/.test(q))return "You can turn on the camera preview, but in this free build I can't interpret what the camera sees. The video stays on your device.";if(/help/.test(q))return "Tell me what you're trying to do. I can help you think it through here, though this offline demo doesn't have live internet or an AI model connected.";return "I hear you. I want to understand before jumping to conclusions. What's the part that matters most to you?";}
+function say(text){if(!voiceOn||!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.96;u.pitch=1.03;u.onstart=()=>stage.classList.add("talking");u.onend=()=>stage.classList.remove("talking");window.speechSynthesis.speak(u)}
+function send(text){const v=text.trim();if(!v)return;history.push({role:"you",text:v});const r=reply(v);history.push({role:"side",text:r});render();$("mood").textContent="I'm listening.";say(r)}
+$("form").addEventListener("submit",e=>{e.preventDefault();send($("entry").value);$("entry").value=""});
+$("speak").onclick=()=>{voiceOn=!voiceOn;$("speak").textContent=voiceOn?"🔊 Voice on":"🔇 Voice off";if(!voiceOn)window.speechSynthesis?.cancel()};
+$("voice").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("mood").textContent="Voice input isn't supported here — type instead.";return}const r=new SR();r.lang=navigator.language||"en-US";r.interimResults=false;r.onstart=()=>{stage.classList.add("listening");$("mood").textContent="Listening…"};r.onend=()=>stage.classList.remove("listening");r.onerror=()=>{$("mood").textContent="Couldn't hear that. Try typing."};r.onresult=e=>send(e.results[0][0].transcript);r.start()};
+$("cameraBtn").onclick=async()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$("camera").srcObject=null;stage.classList.remove("camera-on");$("cameraBtn").textContent="◎ Camera off";$("mood").textContent="Camera off";return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});$("camera").srcObject=stream;stage.classList.add("camera-on");$("cameraBtn").textContent="◎ Camera on · stop";$("mood").textContent="Local camera preview";}catch(e){$("mood").textContent="Camera permission was not granted.";}}
+$("settingsBtn").onclick=()=>$("settings").classList.toggle("show");$("closeSettings").onclick=()=>$("settings").classList.remove("show");$("clear").onclick=()=>{history=[];localStorage.removeItem("sidekick-chat");render();$("settings").classList.remove("show")};
+if(!("speechSynthesis"in window)){$("speak").disabled=true;$("speak").textContent="Voice unavailable"}
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script></body></html>
